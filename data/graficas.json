@@ -1,0 +1,1027 @@
+{
+  "version": "2",
+  "date": "2026-11-27",
+  "note": "Series descargadas el 2026-11-27. x = año, 'AAAA-MM' o 'AAAA-Tn'; y = valor en la unidad indicada.",
+  "charts": [
+    {
+      "id": 1,
+      "ans_es": "Concentración de CO₂ en la atmósfera",
+      "ans_en": "Atmospheric CO₂ concentration",
+      "source": "Our World in Data (NOAA)",
+      "url": "https://ourworldindata.org/grapher/co2-long-term-concentration",
+      "unit_es": "ppm (partes por millón)",
+      "unit_en": "ppm (parts per million)",
+      "years": "1958–2025",
+      "reg_es": "Mundo (Mauna Loa, Hawái)",
+      "reg_en": "World (Mauna Loa, Hawaii)",
+      "cat_es": "Clima",
+      "cat_en": "Climate",
+      "hint_es": "Se mide desde 1958 en lo alto de un volcán de Hawái.",
+      "hint_en": "It has been measured since 1958 on top of a Hawaiian volcano.",
+      "distractors": [
+        {
+          "es": "Temperatura media global",
+          "en": "Global average temperature"
+        },
+        {
+          "es": "Concentración de metano",
+          "en": "Methane concentration"
+        },
+        {
+          "es": "Nivel medio del mar",
+          "en": "Mean sea level"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Serie anual (media del año): no se ve la oscilación estacional. La unidad ppm delata mucho.",
+      "data": "data/01.json"
+    },
+    {
+      "id": 2,
+      "ans_es": "Anomalía de la temperatura global",
+      "ans_en": "Global temperature anomaly",
+      "source": "Our World in Data (Met Office HadCRUT5)",
+      "url": "https://ourworldindata.org/grapher/temperature-anomaly",
+      "unit_es": "°C respecto a 1861–1890",
+      "unit_en": "°C relative to 1861–1890",
+      "years": "1850–2026",
+      "reg_es": "Mundo",
+      "reg_en": "World",
+      "cat_es": "Clima",
+      "cat_en": "Climate",
+      "hint_es": "2024 fue el año más cálido del registro.",
+      "hint_en": "2024 was the warmest year on record.",
+      "distractors": [
+        {
+          "es": "Emisiones globales de CO₂",
+          "en": "Global CO₂ emissions"
+        },
+        {
+          "es": "Nivel medio del mar",
+          "en": "Mean sea level"
+        },
+        {
+          "es": "Superficie forestal quemada",
+          "en": "Area burned by wildfires"
+        }
+      ],
+      "difficulty": "Fácil",
+      "url_verified": true,
+      "notes": "2026 es un dato parcial del año en curso.",
+      "data": "data/02.json"
+    },
+    {
+      "id": 3,
+      "ans_es": "Extensión del hielo marino ártico en septiembre",
+      "ans_en": "Arctic sea ice extent in September",
+      "source": "Our World in Data (NSIDC)",
+      "url": "https://ourworldindata.org/grapher/arctic-sea-ice",
+      "unit_es": "millones de km² (mínimo anual)",
+      "unit_en": "million km² (annual minimum)",
+      "years": "1979–2026",
+      "reg_es": "Océano Ártico",
+      "reg_en": "Arctic Ocean",
+      "cat_es": "Clima",
+      "cat_en": "Climate",
+      "hint_es": "Su mínimo histórico se registró en septiembre de 2012.",
+      "hint_en": "Its record low was set in September 2012.",
+      "distractors": [
+        {
+          "es": "Extensión del hielo antártico",
+          "en": "Antarctic sea ice extent"
+        },
+        {
+          "es": "Superficie de glaciares alpinos",
+          "en": "Alpine glacier area"
+        },
+        {
+          "es": "Cobertura de nieve en el hemisferio norte",
+          "en": "Northern Hemisphere snow cover"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Serie del mínimo anual, que cae en septiembre.",
+      "data": "data/03.json"
+    },
+    {
+      "id": 4,
+      "ans_es": "Tasa de paro en España",
+      "ans_en": "Unemployment rate in Spain",
+      "source": "INE · Encuesta de Población Activa (EPA)",
+      "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176918&menu=ultiDatos&idp=1254735976595",
+      "unit_es": "% de la población activa",
+      "unit_en": "% of the labour force",
+      "years": "2002–2026 (trimestral)",
+      "reg_es": "España",
+      "reg_en": "Spain",
+      "cat_es": "Economía",
+      "cat_en": "Economy",
+      "hint_es": "Tocó techo en el primer trimestre de 2013, con casi un 27 %.",
+      "hint_en": "It peaked in the first quarter of 2013 at almost 27%.",
+      "distractors": [
+        {
+          "es": "Tasa de temporalidad",
+          "en": "Temporary employment rate"
+        },
+        {
+          "es": "Tasa de riesgo de pobreza",
+          "en": "At-risk-of-poverty rate"
+        },
+        {
+          "es": "Abandono escolar temprano",
+          "en": "Early school leaving rate"
+        }
+      ],
+      "difficulty": "Fácil",
+      "url_verified": true,
+      "notes": "Serie EPA: tasa de paro, ambos sexos, total nacional.",
+      "data": "data/04.json"
+    },
+    {
+      "id": 5,
+      "ans_es": "Nacimientos en España",
+      "ans_en": "Births in Spain",
+      "source": "INE · Movimiento Natural de la Población",
+      "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177007&menu=ultiDatos&idp=1254735573002",
+      "unit_es": "miles de personas",
+      "unit_en": "thousands of people",
+      "years": "1975–2025",
+      "reg_es": "España",
+      "reg_en": "Spain",
+      "cat_es": "Demografía",
+      "cat_en": "Demographics",
+      "hint_es": "En 2024 nacieron menos de la mitad de bebés que en 1976.",
+      "hint_en": "In 2024, fewer than half as many babies were born as in 1976.",
+      "distractors": [
+        {
+          "es": "Matrimonios celebrados",
+          "en": "Marriages"
+        },
+        {
+          "es": "Defunciones",
+          "en": "Deaths"
+        },
+        {
+          "es": "Llegadas de inmigrantes",
+          "en": "Immigrant arrivals"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Suma de los 12 meses de la serie mensual del INE.",
+      "data": "data/05.json"
+    },
+    {
+      "id": 6,
+      "ans_es": "Llegadas de turistas internacionales a España",
+      "ans_en": "International tourist arrivals in Spain",
+      "source": "INE · FRONTUR",
+      "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176996&menu=ultiDatos&idp=1254735576863",
+      "unit_es": "millones de personas al mes",
+      "unit_en": "million people per month",
+      "years": "2015–2026 (mensual)",
+      "reg_es": "España",
+      "reg_en": "Spain",
+      "cat_es": "Turismo",
+      "cat_en": "Tourism",
+      "hint_es": "Cayó a cero en abril de 2020 y desde entonces bate récords cada verano.",
+      "hint_en": "It fell to zero in April 2020 and has broken records every summer since.",
+      "distractors": [
+        {
+          "es": "Pasajeros en aeropuertos de Aena",
+          "en": "Passengers at Aena airports"
+        },
+        {
+          "es": "Pernoctaciones hoteleras",
+          "en": "Hotel overnight stays"
+        },
+        {
+          "es": "Consumo de gasolina",
+          "en": "Petrol consumption"
+        }
+      ],
+      "difficulty": "Fácil",
+      "url_verified": true,
+      "notes": "La estacionalidad (picos en agosto) es parte del encanto.",
+      "data": "data/06.json"
+    },
+    {
+      "id": 7,
+      "ans_es": "Precio de la vivienda en España",
+      "ans_en": "House prices in Spain",
+      "source": "INE · Índice de Precios de Vivienda (IPV)",
+      "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736152838&menu=ultiDatos&idp=1254735976607",
+      "unit_es": "índice (2025 = 100)",
+      "unit_en": "index (2025 = 100)",
+      "years": "2007–2026 (trimestral)",
+      "reg_es": "España",
+      "reg_en": "Spain",
+      "cat_es": "Economía",
+      "cat_en": "Economy",
+      "hint_es": "Cayó más de un tercio entre 2007 y 2014, tras la burbuja.",
+      "hint_en": "It fell by more than a third between 2007 and 2014, after the bubble.",
+      "distractors": [
+        {
+          "es": "Precio del alquiler",
+          "en": "Rent prices"
+        },
+        {
+          "es": "Hipotecas firmadas",
+          "en": "Mortgages signed"
+        },
+        {
+          "es": "Producción de la construcción",
+          "en": "Construction output"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "El INE ha cambiado la base del índice a 2025.",
+      "data": "data/07.json"
+    },
+    {
+      "id": 8,
+      "ans_es": "Esperanza de vida en España",
+      "ans_en": "Life expectancy in Spain",
+      "source": "Our World in Data (UN WPP, Riley)",
+      "url": "https://ourworldindata.org/grapher/life-expectancy?country=~ESP",
+      "unit_es": "años",
+      "unit_en": "years",
+      "years": "1908–2023",
+      "reg_es": "España",
+      "reg_en": "Spain",
+      "cat_es": "Salud",
+      "cat_en": "Health",
+      "hint_es": "Toca fondo en 1918 (gripe) y cae otra vez en la Guerra Civil.",
+      "hint_en": "It hits bottom in 1918 (flu) and drops again during the Civil War.",
+      "distractors": [
+        {
+          "es": "Edad media de la población",
+          "en": "Average age of the population"
+        },
+        {
+          "es": "Edad media al casarse",
+          "en": "Average age at marriage"
+        },
+        {
+          "es": "Años medios de escolarización",
+          "en": "Average years of schooling"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "",
+      "data": "data/08.json"
+    },
+    {
+      "id": 9,
+      "ans_es": "Líneas de móvil por cada 100 personas",
+      "ans_en": "Mobile phone subscriptions per 100 people",
+      "source": "Our World in Data (ITU)",
+      "url": "https://ourworldindata.org/grapher/mobile-cellular-subscriptions-per-100-people",
+      "unit_es": "por cada 100 personas",
+      "unit_en": "per 100 people",
+      "years": "1980–2025",
+      "reg_es": "Mundo",
+      "reg_en": "World",
+      "cat_es": "Tecnología",
+      "cat_en": "Technology",
+      "hint_es": "Hoy hay más líneas que habitantes en el planeta.",
+      "hint_en": "Today there are more subscriptions than people on Earth.",
+      "distractors": [
+        {
+          "es": "Usuarios de internet",
+          "en": "Internet users"
+        },
+        {
+          "es": "Hogares con televisión",
+          "en": "Households with a TV"
+        },
+        {
+          "es": "Personas con cuenta bancaria",
+          "en": "People with a bank account"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "",
+      "data": "data/09.json"
+    },
+    {
+      "id": 10,
+      "ans_es": "Líneas de teléfono fijo en EE. UU.",
+      "ans_en": "Landline phone subscriptions in the US",
+      "source": "Our World in Data (ITU)",
+      "url": "https://ourworldindata.org/grapher/fixed-telephone-subscriptions-per-100-people?country=~USA",
+      "unit_es": "por cada 100 personas",
+      "unit_en": "per 100 people",
+      "years": "1960–2024",
+      "reg_es": "Estados Unidos",
+      "reg_en": "United States",
+      "cat_es": "Tecnología",
+      "cat_en": "Technology",
+      "hint_es": "Tocó techo en el año 2000; hoy es apenas un tercio.",
+      "hint_en": "It peaked in 2000; today it is barely a third of that.",
+      "distractors": [
+        {
+          "es": "Periódicos vendidos",
+          "en": "Newspapers sold"
+        },
+        {
+          "es": "Hogares con TV por cable",
+          "en": "Households with cable TV"
+        },
+        {
+          "es": "Adultos fumadores",
+          "en": "Adult smokers"
+        }
+      ],
+      "difficulty": "Difícil",
+      "url_verified": true,
+      "notes": "",
+      "data": "data/10.json"
+    },
+    {
+      "id": 11,
+      "ans_es": "Electricidad generada con energía solar",
+      "ans_en": "Solar power generation",
+      "source": "Our World in Data (Ember, Energy Institute)",
+      "url": "https://ourworldindata.org/grapher/solar-energy-consumption",
+      "unit_es": "teravatios hora (TWh)",
+      "unit_en": "terawatt-hours (TWh)",
+      "years": "2000–2025",
+      "reg_es": "Mundo",
+      "reg_en": "World",
+      "cat_es": "Energía",
+      "cat_en": "Energy",
+      "hint_es": "Se ha multiplicado por más de 80 desde 2010.",
+      "hint_en": "It has grown more than 80-fold since 2010.",
+      "distractors": [
+        {
+          "es": "Electricidad eólica",
+          "en": "Wind power generation"
+        },
+        {
+          "es": "Consumo eléctrico de centros de datos",
+          "en": "Data centre electricity use"
+        },
+        {
+          "es": "Electricidad nuclear",
+          "en": "Nuclear power generation"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Comprobado: la serie es generación eléctrica solar en TWh.",
+      "data": "data/11.json"
+    },
+    {
+      "id": 12,
+      "ans_es": "Peso del carbón en la electricidad del Reino Unido",
+      "ans_en": "Coal's share of UK electricity",
+      "source": "Our World in Data (Ember, Energy Institute)",
+      "url": "https://ourworldindata.org/grapher/share-electricity-coal?country=~GBR",
+      "unit_es": "% de la electricidad",
+      "unit_en": "% of electricity",
+      "years": "1920–2025",
+      "reg_es": "Reino Unido",
+      "reg_en": "United Kingdom",
+      "cat_es": "Energía",
+      "cat_en": "Energy",
+      "hint_es": "Su última central de carbón cerró en septiembre de 2024.",
+      "hint_en": "Its last coal power plant closed in September 2024.",
+      "distractors": [
+        {
+          "es": "Peso de la nuclear",
+          "en": "Nuclear's share"
+        },
+        {
+          "es": "Peso del gas natural",
+          "en": "Natural gas's share"
+        },
+        {
+          "es": "Afiliación sindical",
+          "en": "Trade union membership"
+        }
+      ],
+      "difficulty": "Difícil",
+      "url_verified": true,
+      "notes": "La serie empieza en 1920 con el 97 %.",
+      "data": "data/12.json"
+    },
+    {
+      "id": 13,
+      "ans_es": "Coches eléctricos sobre las ventas de coches nuevos en Noruega",
+      "ans_en": "Electric cars as a share of new car sales in Norway",
+      "source": "Our World in Data (IEA)",
+      "url": "https://ourworldindata.org/grapher/electric-car-sales-share?country=~NOR",
+      "unit_es": "% de las ventas",
+      "unit_en": "% of sales",
+      "years": "2010–2025",
+      "reg_es": "Noruega",
+      "reg_en": "Norway",
+      "cat_es": "Energía",
+      "cat_en": "Energy",
+      "hint_es": "En 2025, 97 de cada 100 coches nuevos vendidos.",
+      "hint_en": "In 2025, 97 out of every 100 new cars sold.",
+      "distractors": [
+        {
+          "es": "Pagos con móvil",
+          "en": "Mobile payments"
+        },
+        {
+          "es": "Hogares con bomba de calor",
+          "en": "Homes with a heat pump"
+        },
+        {
+          "es": "Electricidad renovable",
+          "en": "Renewable electricity share"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "La unidad «% de las ventas» puede dar mucha pista; valorar dejar solo «%».",
+      "data": "data/13.json"
+    },
+    {
+      "id": 14,
+      "ans_es": "Mortalidad infantil (menores de 5 años)",
+      "ans_en": "Child mortality (under 5)",
+      "source": "Our World in Data (UN IGME, Gapminder)",
+      "url": "https://ourworldindata.org/grapher/child-mortality",
+      "unit_es": "% de niños nacidos vivos",
+      "unit_en": "% of children born alive",
+      "years": "1950–2024",
+      "reg_es": "Mundo",
+      "reg_en": "World",
+      "cat_es": "Salud",
+      "cat_en": "Health",
+      "hint_es": "En 1950 casi 1 de cada 4 niños moría antes de cumplir 5 años.",
+      "hint_en": "In 1950, almost 1 in 4 children died before turning 5.",
+      "distractors": [
+        {
+          "es": "Pobreza extrema",
+          "en": "Extreme poverty"
+        },
+        {
+          "es": "Analfabetismo adulto",
+          "en": "Adult illiteracy"
+        },
+        {
+          "es": "Población rural",
+          "en": "Rural population"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "",
+      "data": "data/14.json"
+    },
+    {
+      "id": 15,
+      "ans_es": "Cigarrillos vendidos por adulto y día en EE. UU.",
+      "ans_en": "Cigarettes sold per adult per day in the US",
+      "source": "Our World in Data (Lee et al.)",
+      "url": "https://ourworldindata.org/grapher/sales-of-cigarettes-per-adult-per-day?country=~USA",
+      "unit_es": "unidades por adulto y día",
+      "unit_en": "units per adult per day",
+      "years": "1900–2014",
+      "reg_es": "Estados Unidos",
+      "reg_en": "United States",
+      "cat_es": "Salud",
+      "cat_en": "Health",
+      "hint_es": "Tocó techo en 1963; al año siguiente un informe oficial lo ligó al cáncer.",
+      "hint_en": "It peaked in 1963; the next year an official report linked it to cancer.",
+      "distractors": [
+        {
+          "es": "Consumo de alcohol",
+          "en": "Alcohol consumption"
+        },
+        {
+          "es": "Tazas de café",
+          "en": "Cups of coffee"
+        },
+        {
+          "es": "Periódicos vendidos",
+          "en": "Newspapers sold"
+        }
+      ],
+      "difficulty": "Difícil",
+      "url_verified": true,
+      "notes": "",
+      "data": "data/15.json"
+    },
+    {
+      "id": 16,
+      "ans_es": "Edad media de emancipación en España",
+      "ans_en": "Average age of leaving the parental home in Spain",
+      "source": "Eurostat (yth_demo_030)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table?lang=en",
+      "unit_es": "años",
+      "unit_en": "years",
+      "years": "2000–2025",
+      "reg_es": "España",
+      "reg_en": "Spain",
+      "cat_es": "Sociedad",
+      "cat_en": "Society",
+      "hint_es": "Ronda los 30 años, de las más altas de la UE.",
+      "hint_en": "It's around 30, one of the highest in the EU.",
+      "distractors": [
+        {
+          "es": "Edad media al tener el primer hijo",
+          "en": "Average age at first child"
+        },
+        {
+          "es": "Edad media al primer matrimonio",
+          "en": "Average age at first marriage"
+        },
+        {
+          "es": "Edad media al primer empleo fijo",
+          "en": "Average age at first permanent job"
+        }
+      ],
+      "difficulty": "Difícil",
+      "url_verified": true,
+      "notes": "Ambos sexos.",
+      "data": "data/16.json"
+    },
+    {
+      "id": 17,
+      "ans_es": "Peso de las renovables en el consumo de energía de la UE",
+      "ans_en": "Renewables' share of EU energy consumption",
+      "source": "Eurostat (nrg_ind_ren)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=en",
+      "unit_es": "%",
+      "unit_en": "%",
+      "years": "2004–2025",
+      "reg_es": "Unión Europea",
+      "reg_en": "European Union",
+      "cat_es": "Energía",
+      "cat_en": "Energy",
+      "hint_es": "El objetivo para 2030 es el 42,5 %.",
+      "hint_en": "The 2030 target is 42.5%.",
+      "distractors": [
+        {
+          "es": "Coches eléctricos vendidos",
+          "en": "Electric car sales"
+        },
+        {
+          "es": "Población con estudios superiores",
+          "en": "Population with tertiary education"
+        },
+        {
+          "es": "Reciclaje de residuos municipales",
+          "en": "Municipal waste recycling"
+        }
+      ],
+      "difficulty": "Difícil",
+      "url_verified": true,
+      "notes": "",
+      "data": "data/17.json"
+    },
+    {
+      "id": 18,
+      "ans_es": "Inflación en la zona euro",
+      "ans_en": "Inflation in the euro area",
+      "source": "Eurostat (prc_hicp_manr)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table?lang=en",
+      "unit_es": "% interanual",
+      "unit_en": "% year on year",
+      "years": "1997–2025 (mensual)",
+      "reg_es": "Zona euro",
+      "reg_en": "Euro area",
+      "cat_es": "Economía",
+      "cat_en": "Economy",
+      "hint_es": "Tocó máximo del 10,6 % en octubre de 2022.",
+      "hint_en": "It peaked at 10.6% in October 2022.",
+      "distractors": [
+        {
+          "es": "Tipo de interés del BCE",
+          "en": "ECB interest rate"
+        },
+        {
+          "es": "Tasa de paro",
+          "en": "Unemployment rate"
+        },
+        {
+          "es": "Crecimiento del PIB",
+          "en": "GDP growth"
+        }
+      ],
+      "difficulty": "Fácil",
+      "url_verified": true,
+      "notes": "Zona euro, IPCA general, tasa anual.",
+      "data": "data/18.json"
+    },
+    {
+      "id": 19,
+      "ans_es": "Deuda pública de Grecia",
+      "ans_en": "Greek government debt",
+      "source": "Eurostat (gov_10dd_edpt1)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=en",
+      "unit_es": "% del PIB",
+      "unit_en": "% of GDP",
+      "years": "1995–2025",
+      "reg_es": "Grecia",
+      "reg_en": "Greece",
+      "cat_es": "Economía",
+      "cat_en": "Economy",
+      "hint_es": "Superó el 200 % del PIB en 2020, tras tres rescates.",
+      "hint_en": "It passed 200% of GDP in 2020, after three bailouts.",
+      "distractors": [
+        {
+          "es": "Déficit público",
+          "en": "Government deficit"
+        },
+        {
+          "es": "Deuda de los hogares",
+          "en": "Household debt"
+        },
+        {
+          "es": "Gasto en pensiones",
+          "en": "Pension spending"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "",
+      "data": "data/19.json"
+    },
+    {
+      "id": 20,
+      "ans_es": "Muertes en accidentes de tráfico en España",
+      "ans_en": "Road traffic deaths in Spain",
+      "source": "INE · Defunciones según la causa de muerte",
+      "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176780&menu=ultiDatos&idp=1254735573175",
+      "unit_es": "personas fallecidas al año",
+      "unit_en": "deaths per year",
+      "years": "1980–2024",
+      "reg_es": "España",
+      "reg_en": "Spain",
+      "cat_es": "Sociedad",
+      "cat_en": "Society",
+      "hint_es": "Máximo en 1989; mínimo en 2020, el año del confinamiento.",
+      "hint_en": "Peak in 1989; lowest point in 2020, the lockdown year.",
+      "distractors": [
+        {
+          "es": "Muertes en accidentes laborales",
+          "en": "Workplace deaths"
+        },
+        {
+          "es": "Ahogamientos",
+          "en": "Drownings"
+        },
+        {
+          "es": "Incendios forestales",
+          "en": "Forest fires"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Cambiada a INE (causa de muerte) en vez de la DGT: fuente oficial con serie descargable. Cifras algo menores que las de la DGT.",
+      "data": "data/20.json"
+    },
+    {
+      "id": 21,
+      "ans_es": "Récord mundial de maratón masculino",
+      "ans_en": "Men's marathon world record",
+      "source": "World Athletics (vía Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Marathon_world_record_progression",
+      "unit_es": "horas:minutos",
+      "unit_en": "hours:minutes",
+      "years": "1908–2026",
+      "reg_es": "Mundo",
+      "reg_en": "World",
+      "cat_es": "Deporte",
+      "cat_en": "Sport",
+      "hint_es": "En 2026 se bajó por fin de las dos horas: 1:59:30 en Londres.",
+      "hint_en": "In 2026 it finally went under two hours: 1:59:30 in London.",
+      "distractors": [
+        {
+          "es": "Récord mundial femenino de maratón",
+          "en": "Women's marathon world record"
+        },
+        {
+          "es": "Tiempo del ganador del Tour de Francia",
+          "en": "Tour de France winning time"
+        },
+        {
+          "es": "Récord de la travesía del Canal de la Mancha",
+          "en": "English Channel swim record"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Fuente fuera de INE/Eurostat/OWID; serie escalonada.",
+      "data": "data/21.json"
+    },
+    {
+      "id": 22,
+      "ans_es": "Velocidad media del ganador del Tour de Francia",
+      "ans_en": "Average speed of the Tour de France winner",
+      "source": "Tour de France (vía Wikipedia)",
+      "url": "https://fr.wikipedia.org/wiki/Liste_des_vainqueurs_du_Tour_de_France",
+      "unit_es": "km/h",
+      "unit_en": "km/h",
+      "years": "1903–2026",
+      "reg_es": "Francia",
+      "reg_en": "France",
+      "cat_es": "Deporte",
+      "cat_en": "Sport",
+      "hint_es": "Récord en 2026: más de 43 km/h.",
+      "hint_en": "Record in 2026: over 43 km/h.",
+      "distractors": [
+        {
+          "es": "Velocidad media del ganador de la Vuelta",
+          "en": "Vuelta a España winner's average speed"
+        },
+        {
+          "es": "Velocidad media del Giro de Italia",
+          "en": "Giro d'Italia average speed"
+        },
+        {
+          "es": "Velocidad media del ganador de la París-Roubaix",
+          "en": "Paris–Roubaix winner's average speed"
+        }
+      ],
+      "difficulty": "Difícil",
+      "url_verified": true,
+      "notes": "Fuente fuera de INE/Eurostat/OWID; huecos en 1915–1918 y 1940–1946.",
+      "data": "data/22.json"
+    },
+    {
+      "id": 23,
+      "ans_es": "Espectadores de cine en España",
+      "ans_en": "Cinema admissions in Spain",
+      "source": "Ministerio de Cultura · CULTURAbase (ICAA)",
+      "url": "https://estadisticas.cultura.gob.es/CulturaDynPx/culturabase/index.htm?type=pcaxis&path=/t20/p20/a2005/&file=pcaxis",
+      "unit_es": "millones de personas",
+      "unit_en": "million people",
+      "years": "2000–2025",
+      "reg_es": "España",
+      "reg_en": "Spain",
+      "cat_es": "Cultura",
+      "cat_en": "Culture",
+      "hint_es": "Récord en 2001; en 2020 se quedó en 27 millones.",
+      "hint_en": "Record in 2001; in 2020 it fell to 27 million.",
+      "distractors": [
+        {
+          "es": "Libros vendidos",
+          "en": "Books sold"
+        },
+        {
+          "es": "Visitantes de museos",
+          "en": "Museum visitors"
+        },
+        {
+          "es": "Asistentes a estadios de fútbol",
+          "en": "Football stadium attendance"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Fuente fuera de INE/Eurostat/OWID (Ministerio de Cultura, tabla 1.6).",
+      "data": "data/23.json"
+    },
+    {
+      "id": 24,
+      "ans_es": "Transistores por microprocesador",
+      "ans_en": "Transistors per microprocessor",
+      "source": "Our World in Data (Karl Rupp)",
+      "url": "https://ourworldindata.org/grapher/transistors-per-microprocessor",
+      "unit_es": "unidades (escala logarítmica)",
+      "unit_en": "count (log scale)",
+      "years": "1971–2021",
+      "reg_es": "Mundo",
+      "reg_en": "World",
+      "cat_es": "Tecnología",
+      "cat_en": "Technology",
+      "hint_es": "La ley de Moore: se duplica cada dos años.",
+      "hint_en": "Moore's law: it doubles every two years.",
+      "distractors": [
+        {
+          "es": "Capacidad de los discos duros",
+          "en": "Hard drive capacity"
+        },
+        {
+          "es": "Velocidad media de internet",
+          "en": "Average internet speed"
+        },
+        {
+          "es": "Megapíxeles de las cámaras de móvil",
+          "en": "Phone camera megapixels"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Mostrar en escala log: en lineal es una L.",
+      "data": "data/24.json"
+    },
+    {
+      "id": 25,
+      "ans_es": "Precio de los paneles solares",
+      "ans_en": "Price of solar panels",
+      "source": "Our World in Data (IRENA, Nemet)",
+      "url": "https://ourworldindata.org/grapher/solar-pv-prices",
+      "unit_es": "dólares constantes por vatio",
+      "unit_en": "constant dollars per watt",
+      "years": "1975–2025",
+      "reg_es": "Mundo",
+      "reg_en": "World",
+      "cat_es": "Energía",
+      "cat_en": "Energy",
+      "hint_es": "Ha bajado más de un 99,9 % desde 1975.",
+      "hint_en": "It has fallen by more than 99.9% since 1975.",
+      "distractors": [
+        {
+          "es": "Precio de las baterías de litio",
+          "en": "Lithium battery prices"
+        },
+        {
+          "es": "Coste de secuenciar un genoma",
+          "en": "Cost of sequencing a genome"
+        },
+        {
+          "es": "Precio de la memoria RAM",
+          "en": "RAM prices"
+        }
+      ],
+      "difficulty": "Difícil",
+      "url_verified": true,
+      "notes": "«por vatio» da mucha pista; valorar «dólares constantes por unidad».",
+      "data": "data/25.json"
+    },
+    {
+      "id": 26,
+      "ans_es": "Población de Japón",
+      "ans_en": "Population of Japan",
+      "source": "Our World in Data (UN WPP)",
+      "url": "https://ourworldindata.org/grapher/population?country=~JPN",
+      "unit_es": "millones de personas",
+      "unit_en": "million people",
+      "years": "1950–2023",
+      "reg_es": "Japón",
+      "reg_en": "Japan",
+      "cat_es": "Demografía",
+      "cat_en": "Demographics",
+      "hint_es": "Tocó techo en 2009 y desde entonces no deja de bajar.",
+      "hint_en": "It peaked in 2009 and has fallen ever since.",
+      "distractors": [
+        {
+          "es": "Población de Italia",
+          "en": "Population of Italy"
+        },
+        {
+          "es": "Población de Rusia",
+          "en": "Population of Russia"
+        },
+        {
+          "es": "Población de Corea del Sur",
+          "en": "Population of South Korea"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Los distractores caen con la pista 3 (región); bien para modo 4 opciones.",
+      "data": "data/26.json"
+    },
+    {
+      "id": 27,
+      "ans_es": "Población urbana en China",
+      "ans_en": "Urban population share in China",
+      "source": "Our World in Data (World Bank, UN)",
+      "url": "https://ourworldindata.org/grapher/share-of-population-urban?country=~CHN",
+      "unit_es": "% de la población",
+      "unit_en": "% of the population",
+      "years": "1960–2025",
+      "reg_es": "China",
+      "reg_en": "China",
+      "cat_es": "Demografía",
+      "cat_en": "Demographics",
+      "hint_es": "Desde 2011 vive más gente en ciudades que en el campo.",
+      "hint_en": "Since 2011 more people live in cities than in the countryside.",
+      "distractors": [
+        {
+          "es": "Tasa de alfabetización",
+          "en": "Literacy rate"
+        },
+        {
+          "es": "Hogares con nevera",
+          "en": "Households with a fridge"
+        },
+        {
+          "es": "Usuarios de internet",
+          "en": "Internet users"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "",
+      "data": "data/27.json"
+    },
+    {
+      "id": 28,
+      "ans_es": "Producción mundial de plástico",
+      "ans_en": "Global plastic production",
+      "source": "Our World in Data (Geyer et al., OECD)",
+      "url": "https://ourworldindata.org/grapher/global-plastics-production",
+      "unit_es": "millones de toneladas",
+      "unit_en": "million tonnes",
+      "years": "1950–2019",
+      "reg_es": "Mundo",
+      "reg_en": "World",
+      "cat_es": "Medio ambiente",
+      "cat_en": "Environment",
+      "hint_es": "De 2 millones de toneladas en 1950 a más de 450 en 2019.",
+      "hint_en": "From 2 million tonnes in 1950 to over 450 in 2019.",
+      "distractors": [
+        {
+          "es": "Producción mundial de acero",
+          "en": "Global steel production"
+        },
+        {
+          "es": "Producción mundial de cemento",
+          "en": "Global cement production"
+        },
+        {
+          "es": "Producción mundial de aluminio",
+          "en": "Global aluminium production"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "",
+      "data": "data/28.json"
+    },
+    {
+      "id": 29,
+      "ans_es": "Población en pobreza extrema",
+      "ans_en": "Share of people in extreme poverty",
+      "source": "Our World in Data (World Bank PIP)",
+      "url": "https://ourworldindata.org/grapher/share-of-population-in-extreme-poverty",
+      "unit_es": "% de la población (menos de 3 $ al día)",
+      "unit_en": "% of the population (under $3 a day)",
+      "years": "1990–2026",
+      "reg_es": "Mundo",
+      "reg_en": "World",
+      "cat_es": "Economía",
+      "cat_en": "Economy",
+      "hint_es": "Subió en 2020 por primera vez en décadas.",
+      "hint_en": "It rose in 2020 for the first time in decades.",
+      "distractors": [
+        {
+          "es": "Mortalidad infantil",
+          "en": "Child mortality"
+        },
+        {
+          "es": "Analfabetismo adulto",
+          "en": "Adult illiteracy"
+        },
+        {
+          "es": "Desnutrición",
+          "en": "Undernourishment"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Umbral de 3 $/día (PPA 2021). Los últimos años son estimaciones.",
+      "data": "data/29.json"
+    },
+    {
+      "id": 30,
+      "ans_es": "Población extranjera en España",
+      "ans_en": "Foreign nationals living in Spain",
+      "source": "INE · Estadística Continua de Población",
+      "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177095&menu=ultiDatos&idp=1254735572981",
+      "unit_es": "% de la población",
+      "unit_en": "% of the population",
+      "years": "2002–2026",
+      "reg_es": "España",
+      "reg_en": "Spain",
+      "cat_es": "Demografía",
+      "cat_en": "Demographics",
+      "hint_es": "Casi se triplicó hasta 2010, bajó con la crisis y desde 2023 marca récords.",
+      "hint_en": "It almost tripled until 2010, fell with the crisis and has set records since 2023.",
+      "distractors": [
+        {
+          "es": "Población mayor de 65 años",
+          "en": "Population aged 65+"
+        },
+        {
+          "es": "Población con estudios universitarios",
+          "en": "Population with a university degree"
+        },
+        {
+          "es": "Hogares de una sola persona",
+          "en": "One-person households"
+        }
+      ],
+      "difficulty": "Media",
+      "url_verified": true,
+      "notes": "Población a 1 de enero. Cambiada del Padrón a la Estadística Continua de Población, que tiene la serie en la API.",
+      "data": "data/30.json"
+    }
+  ]
+}
