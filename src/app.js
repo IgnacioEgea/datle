@@ -267,6 +267,7 @@
     el.lang.setAttribute("aria-label", t.langLabel);
     el.dayLabel.textContent = t.day(day + 1) + (practice ? " · " + t.practice : "");
     el.input.placeholder = t.placeholder;
+    el.input.setAttribute("aria-label", t.placeholder);
     el.go.textContent = t.go;
     el.foot.textContent = t.foot;
 
