@@ -12,7 +12,7 @@ open(OUT+"/data.js","w").write(data)
 css=open(S+"/style.css").read(); js=open(S+"/app.js").read(); body=open(S+"/body.html").read()
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">'
 DESC="Datle: cada día una gráfica real sin título. Adivina qué muestra."
-SITE=os.environ.get("DATLE_SITE","https://datle.vercel.app").rstrip("/")
+SITE=os.environ.get("DATLE_SITE","https://datle-two.vercel.app").rstrip("/")
 import shutil
 for f in ("og.png","favicon.svg"): shutil.copy(S+"/"+f, OUT+"/"+f)
 open(OUT+"/index.html","w").write(f'''<!doctype html>
