@@ -3,7 +3,7 @@
 
   // ---- Settings that are easy to change -------------------------------------
   const CONFIG = {
-    maxTries: 6,                 // 5 hints + 1 last try
+    maxTries: 3,                 // 4 options: 2 hints + last try
     launch: "2026-11-28",        // day #1 (local date)
     defaultLang: "es",
     logScale: [24, 25],          // charts drawn on a log Y axis
@@ -11,18 +11,15 @@
     // Daily order: easy charts first, then mixed.
     order: [4, 2, 13, 8, 18, 6, 26, 5, 27, 12, 1, 24, 21, 7, 9, 14, 28, 19, 3, 23, 11, 20, 30, 16, 10, 29, 22, 17, 15, 25],
   };
-  const STORE_KEY = "datle:v1";
+  const STORE_KEY = "datle:v2";
 
   const T = {
     es: {
       langBtn: "EN", day: (n) => `n.º ${n}`, go: "Probar", placeholder: "¿Qué muestra esta gráfica?",
-      region: "Región", category: "Categoría", finalHint: "Pista final",
+      region: "Región", category: "Categoría", finalHint: "Pista",
       next: [
-        "Si fallas, verás la unidad del eje Y.",
-        "Si fallas, verás los años.",
-        "Si fallas, verás el país o la región.",
-        "Si fallas, verás la categoría.",
-        "Si fallas, verás la pista final.",
+        "Si fallas, verás la región y la categoría.",
+        "Si fallas, verás una pista.",
         "Último intento.",
       ],
       pickFromList: "Elige una opción de la lista.",
@@ -37,10 +34,10 @@
       nextIn: "Siguiente gráfica en",
       helpTitle: "Cómo se juega",
       help: [
-        "Cada día hay una gráfica real, sin título ni etiquetas.",
-        "Escribe qué crees que muestra y elige una opción de la lista.",
-        "Cada fallo devuelve una etiqueta a la gráfica: la unidad, los años, la región, la categoría y una pista final.",
-        "Tienes 6 intentos. La gráfica cambia a medianoche.",
+        "Cada día hay una gráfica real, sin título.",
+        "Mira los números y los años, y elige qué crees que muestra entre 4 opciones.",
+        "Si fallas, se revela la región y la categoría; si vuelves a fallar, una pista.",
+        "Tienes 3 intentos. La gráfica cambia a medianoche.",
       ],
       helpNote: "Datos abiertos de Our World in Data, INE, Eurostat y otras fuentes oficiales.",
       statsTitle: "Estadísticas",
@@ -51,13 +48,10 @@
     },
     en: {
       langBtn: "ES", day: (n) => `#${n}`, go: "Guess", placeholder: "What does this chart show?",
-      region: "Region", category: "Category", finalHint: "Final hint",
+      region: "Region", category: "Category", finalHint: "Hint",
       next: [
-        "Miss and you'll see the Y-axis unit.",
-        "Miss and you'll see the years.",
-        "Miss and you'll see the country or region.",
-        "Miss and you'll see the category.",
-        "Miss and you'll see the final hint.",
+        "Miss and you'll see the region and category.",
+        "Miss and you'll see a hint.",
         "Last try.",
       ],
       pickFromList: "Pick an option from the list.",
@@ -72,10 +66,10 @@
       nextIn: "Next chart in",
       helpTitle: "How to play",
       help: [
-        "Every day there's one real chart, with no title or labels.",
-        "Type what you think it shows and pick an option from the list.",
-        "Each miss gives the chart a label back: the unit, the years, the region, the category and a final hint.",
-        "You have 6 tries. The chart changes at midnight.",
+        "Every day there's one real chart, with no title.",
+        "Look at the numbers and years, and pick what you think it shows from 4 options.",
+        "Miss once and you'll see the region and category; miss again for a hint.",
+        "You have 3 tries. The chart changes at midnight.",
       ],
       helpNote: "Open data from Our World in Data, INE, Eurostat and other official sources.",
       statsTitle: "Statistics",
@@ -95,6 +89,7 @@
   }
   const store = load();
   store.games = store.games || {};
+  if (store.lang === undefined) { try { const old = JSON.parse(localStorage.getItem("datle:v1")); if (old && old.lang) store.lang = old.lang; } catch (e) { /* ignore */ } }
   let lang = store.lang || CONFIG.defaultLang;
 
   // ---- Data -----------------------------------------------------------------
@@ -103,32 +98,30 @@
 
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9₂%]+/g, " ").trim();
 
-  // Every option a player can pick: all answers plus all distractors.
+  // Option labels without the country, so the right answer doesn't stand out.
+  const SHORT = {
+    4: ["Tasa de paro", "Unemployment rate"], 5: ["Nacimientos", "Births"],
+    6: ["Llegadas de turistas internacionales", "International tourist arrivals"],
+    7: ["Precio de la vivienda", "House prices"], 8: ["Esperanza de vida", "Life expectancy"],
+    10: ["Líneas de teléfono fijo", "Landline phone subscriptions"],
+    12: ["Peso del carbón en la electricidad", "Coal's share of electricity"],
+    13: ["Coches eléctricos sobre las ventas de coches nuevos", "Electric cars' share of new car sales"],
+    15: ["Cigarrillos vendidos por adulto y día", "Cigarettes sold per adult per day"],
+    16: ["Edad media de emancipación", "Average age of leaving the parental home"],
+    17: ["Peso de las renovables en el consumo de energía", "Renewables' share of energy consumption"],
+    18: ["Inflación", "Inflation"], 19: ["Deuda pública", "Government debt"],
+    20: ["Muertes en accidentes de tráfico", "Road traffic deaths"], 23: ["Espectadores de cine", "Cinema admissions"],
+    27: ["Población urbana", "Urban population share"], 30: ["Población extranjera", "Foreign nationals"],
+  };
+  // Label for an option key.
   function labelOf(key, l) {
     const p = key.split(":");
     const c = CHARTS[+p[1]];
     if (!c) return key;
-    if (p[0] === "a") return l === "es" ? c.ans_es : c.ans_en;
+    if (p[0] === "a") return (SHORT[c.id] && SHORT[c.id][l === "es" ? 0 : 1]) || (l === "es" ? c.ans_es : c.ans_en);
     const d = c.distractors[+p[2]];
     return d ? d[l] : key;
   }
-  function buildPool(l) {
-    const seen = new Map();
-    Object.values(CHARTS).forEach((c) => {
-      const a = "a:" + c.id;
-      seen.set(norm(labelOf(a, l)), a);
-    });
-    Object.values(CHARTS).forEach((c) => {
-      c.distractors.forEach((_, i) => {
-        const k = "d:" + c.id + ":" + i;
-        const n = norm(labelOf(k, l));
-        if (!seen.has(n)) seen.set(n, k);
-      });
-    });
-    return [...seen.values()].map((k) => ({ key: k, label: labelOf(k, l), n: norm(labelOf(k, l)) }))
-      .sort((x, y) => x.label.localeCompare(y.label, l));
-  }
-  let pool = buildPool(lang);
 
   // ---- Which day / chart ----------------------------------------------------
   function localDayNumber(date) {
@@ -144,13 +137,18 @@
   const chart = CHARTS[CONFIG.order[day % CONFIG.order.length]];
   const game = store.games[day] || (store.games[day] = { guesses: [], done: false, won: false });
 
+  // Four options: the answer and its three distractors, in an order fixed per day.
+  function seeded(n) { let x = (n * 2654435761) >>> 0; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); }
+  const options = ["a:" + chart.id, ...chart.distractors.map((_, i) => "d:" + chart.id + ":" + i)];
+  { const r = seeded(day + 7); for (let i = options.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [options[i], options[j]] = [options[j], options[i]]; } }
+
   // ---- Elements -------------------------------------------------------------
   const $ = (id) => document.getElementById(id);
   const el = {
     dayLabel: $("day-label"), lang: $("btn-lang"), help: $("btn-help"), statsBtn: $("btn-stats"),
     head: $("sheet-head"), chart: $("chart"), caption: $("caption"), tries: $("tries"), nextHint: $("next-hint"),
-    form: $("guess-form"), input: $("guess-input"), go: $("guess-go"), suggest: $("suggest"), msg: $("form-msg"),
-    end: $("end"), past: $("past"), foot: $("foot"), dlgHelp: $("dlg-help"), dlgStats: $("dlg-stats"), toast: $("toast"),
+    choices: $("choices"),
+    end: $("end"), foot: $("foot"), dlgHelp: $("dlg-help"), dlgStats: $("dlg-stats"), toast: $("toast"),
   };
 
   // ---- Chart drawing --------------------------------------------------------
@@ -228,7 +226,7 @@
     const area = path + `L${sx(x1).toFixed(1)},${base.toFixed(1)}L${sx(x0).toFixed(1)},${base.toFixed(1)}Z`;
     const last = pts[pts.length - 1];
 
-    const showY = level >= 1 || finished, showX = level >= 2 || finished;
+    const showY = true, showX = true;
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${finished ? esc(answer(lang)) : (lang === "es" ? "Gráfica misteriosa" : "Mystery chart")}">`;
     yTicks.forEach((v) => {
       const Y = sy(v).toFixed(1);
@@ -266,9 +264,7 @@
     el.lang.textContent = t.langBtn;
     el.lang.setAttribute("aria-label", t.langLabel);
     el.dayLabel.textContent = t.day(day + 1) + (practice ? " · " + t.practice : "");
-    el.input.placeholder = t.placeholder;
-    el.input.setAttribute("aria-label", t.placeholder);
-    el.go.textContent = t.go;
+    el.choices.setAttribute("aria-label", t.placeholder);
     el.foot.textContent = t.foot;
 
     const level = misses();
@@ -277,13 +273,13 @@
     // Header tags and title
     let head = "";
     if (finished) head += `<h2 class="sheet-title">${esc(answer(lang))}</h2>`;
-    head += tag(t.region, chart["reg_" + lang], level >= 3 || finished, fresh(3, level));
-    head += tag(t.category, chart["cat_" + lang], level >= 4 || finished, fresh(4, level));
+    head += tag(t.region, chart["reg_" + lang], level >= 1 || finished, fresh(1, level));
+    head += tag(t.category, chart["cat_" + lang], level >= 1 || finished, fresh(1, level));
     el.head.innerHTML = head;
 
     drawChart(level, finished);
 
-    if (level >= 5 || finished) {
+    if (level >= 2 || finished) {
       el.caption.hidden = false;
       el.caption.innerHTML = `<span class="caption-label">${t.finalHint}</span>${esc(chart["hint_" + lang])}`;
     } else el.caption.hidden = true;
@@ -297,12 +293,14 @@
     el.tries.innerHTML = tries;
     el.nextHint.textContent = finished ? "" : t.next[Math.min(level, t.next.length - 1)];
 
-    // Past guesses, newest first
-    el.past.innerHTML = game.guesses.map((k, i) => `<li class="${k === "a:" + chart.id ? "hit" : ""}">${esc(labelOf(k, lang))}<span class="n">${i + 1}/${CONFIG.maxTries}</span></li>`).reverse().join("");
+    // Options
+    el.choices.innerHTML = options.map((k) => {
+      const picked = game.guesses.includes(k), right = k === "a:" + chart.id;
+      const cls = picked ? (right ? "hit" : "miss") : (finished && right ? "hit reveal-ans" : "");
+      return `<button type="button" class="choice ${cls}" data-k="${k}" ${picked || finished ? "disabled" : ""} aria-pressed="${picked}">${esc(labelOf(k, lang))}</button>`;
+    }).join("");
 
     shownLevel = level;
-    el.form.hidden = finished;
-    el.msg.hidden = finished;
     renderEnd();
   }
   function tag(label, value, on, anim) {
@@ -364,75 +362,26 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.toast.hidden = true; }, 2200);
   }
 
-  // ---- Guessing with autocomplete --------------------------------------------
-  let matches = [], active = -1, chosen = null;
-  function updateSuggest() {
-    const q = norm(el.input.value);
-    chosen = null;
-    if (!q) { matches = []; } else {
-      const words = q.split(" ");
-      matches = pool.filter((o) => words.every((w) => o.n.includes(w)))
-        .sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)))
-        .slice(0, 8);
-      const exact = matches.find((o) => o.n === q);
-      if (exact) chosen = exact;
-    }
-    active = matches.length ? 0 : -1;
-    paintSuggest();
-  }
-  function paintSuggest() {
-    el.suggest.innerHTML = matches.map((o, i) => {
-      const used = game.guesses.includes(o.key);
-      return `<li role="option" id="opt-${i}" data-i="${i}" class="${used ? "used" : ""}" aria-selected="${i === active}">${esc(o.label)}</li>`;
-    }).join("");
-    const open = matches.length > 0;
-    el.suggest.hidden = !open;
-    el.input.setAttribute("aria-expanded", String(open));
-    if (active >= 0) el.input.setAttribute("aria-activedescendant", "opt-" + active); else el.input.removeAttribute("aria-activedescendant");
-    el.go.disabled = !(chosen || matches.length);
-  }
-  function pick(i) {
-    const o = matches[i]; if (!o) return;
-    el.input.value = o.label; chosen = o; matches = []; paintSuggest(); el.go.disabled = false;
-  }
-  el.input.addEventListener("input", () => { el.msg.textContent = ""; updateSuggest(); });
-  el.input.addEventListener("keydown", (e) => {
-    if (el.suggest.hidden) return;
-    if (e.key === "ArrowDown") { active = (active + 1) % matches.length; paintSuggest(); e.preventDefault(); }
-    else if (e.key === "ArrowUp") { active = (active - 1 + matches.length) % matches.length; paintSuggest(); e.preventDefault(); }
-    else if (e.key === "Escape") { matches = []; paintSuggest(); }
-    else if (e.key === "Enter" && active >= 0 && !chosen) { e.preventDefault(); pick(active); }
-  });
-  el.suggest.addEventListener("mousedown", (e) => {
-    const li = e.target.closest("li"); if (!li) return;
-    e.preventDefault(); pick(+li.dataset.i);
-  });
-  document.addEventListener("click", (e) => { if (!el.form.contains(e.target)) { matches = []; paintSuggest(); } });
-
-  el.form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (game.done) return;
-    let o = chosen;
-    if (!o && matches.length === 1) o = matches[0];
-    if (!o) { el.msg.textContent = T[lang].pickFromList; return; }
-    if (game.guesses.includes(o.key)) { el.msg.textContent = T[lang].already; return; }
-    game.guesses.push(o.key);
-    if (o.key === "a:" + chart.id) { game.done = true; game.won = true; }
+  // ---- Guessing ---------------------------------------------------------------
+  el.choices.addEventListener("click", (e) => {
+    const b = e.target.closest("button.choice");
+    if (!b || b.disabled || game.done) return;
+    const k = b.dataset.k;
+    if (game.guesses.includes(k)) return;
+    game.guesses.push(k);
+    if (k === "a:" + chart.id) { game.done = true; game.won = true; }
     else if (game.guesses.length >= CONFIG.maxTries) { game.done = true; game.won = false; }
     if (game.done) game.finishedAt = Date.now();
     save();
-    el.input.value = ""; chosen = null; matches = []; paintSuggest(); el.go.disabled = true;
     render();
     if (game.done) setTimeout(() => el.end.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
-    else el.input.focus();
+    else { const nb = el.choices.querySelector("button.choice:not([disabled])"); if (nb) nb.focus(); }
   });
 
   // ---- Language, help, stats --------------------------------------------------
   el.lang.addEventListener("click", () => {
     lang = lang === "es" ? "en" : "es";
     store.lang = lang; save();
-    pool = buildPool(lang);
-    el.input.value = ""; matches = []; chosen = null; paintSuggest();
     render();
   });
 

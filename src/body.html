@@ -24,16 +24,9 @@
     <span class="next-hint" id="next-hint"></span>
   </div>
 
-  <form class="guess" id="guess-form" autocomplete="off">
-    <input id="guess-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" spellcheck="false">
-    <button class="go" id="guess-go" type="submit" disabled></button>
-    <ul class="suggest" id="suggest" role="listbox" hidden></ul>
-  </form>
-  <p class="form-msg" id="form-msg"></p>
+  <div class="choices" id="choices" role="group"></div>
 
   <section class="end" id="end" hidden></section>
-
-  <ol class="past" id="past" reversed></ol>
 
   <p class="foot" id="foot"></p>
 </main>
