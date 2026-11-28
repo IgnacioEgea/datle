@@ -4,7 +4,7 @@
   // ---- Settings that are easy to change -------------------------------------
   const CONFIG = {
     maxTries: 6,                 // 5 hints + 1 last try
-    launch: "2026-12-01",        // day #1 (local date)
+    launch: "2026-11-28",        // day #1 (local date)
     defaultLang: "es",
     logScale: [24, 25],          // charts drawn on a log Y axis
     stepLine: [21],              // record progressions: draw as steps
