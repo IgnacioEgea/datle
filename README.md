@@ -23,3 +23,14 @@ python3 scripts/build.py
 ```
 
 Para probar otro día, añade `#d5` a la URL.
+
+## Panel de KPIs (`/panel`)
+
+El juego manda eventos anónimos (visita, intento, partida terminada, compartir, idioma, ayuda, estadísticas) a `/api/e`, que los guarda en Postgres. El panel privado en `/panel` los resume: visitantes, % que juega, % de aciertos por gráfica, tiempo por partida, quién comparte, retención al día siguiente, origen, país y dispositivo. Sin cookies, sin IP y sin datos personales: solo un identificador aleatorio guardado en el navegador.
+
+- `api/e.js`: recibe y valida los eventos.
+- `api/stats.js`: consultas SQL de los KPIs, protegidas con la clave `PANEL_KEY`.
+- `panel/index.html`: el panel. `/panel/?demo` lo muestra con datos de ejemplo.
+- Abre el juego una vez con `?notrack` para que tus visitas no cuenten.
+
+Para activarlo en Vercel: conecta una base de datos Neon en **Storage** (crea `DATABASE_URL`), añade la variable `PANEL_KEY` (8 caracteres o más) y activa **Analytics** para las visitas de Vercel Web Analytics.

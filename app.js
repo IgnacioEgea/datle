@@ -137,6 +137,23 @@
   const chart = CHARTS[CONFIG.order[day % CONFIG.order.length]];
   const game = store.games[day] || (store.games[day] = { guesses: [], done: false, won: false });
 
+  // ---- Anonymous usage events (no cookies, no personal data) -----------------
+  // A random id kept in this browser only, to count returning players.
+  // Open the site once with ?notrack to stop counting your own visits.
+  if (/[?&]notrack\b/.test(location.search)) { try { localStorage.setItem("datle:notrack", "1"); } catch (e) { /* ignore */ } }
+  const noTrack = (() => { try { return localStorage.getItem("datle:notrack") === "1" || navigator.doNotTrack === "1"; } catch (e) { return true; } })();
+  if (!store.aid) { store.aid = Math.random().toString(36).slice(2, 12); store.firstDay = realDay; save(); }
+  function track(type, props) {
+    if (noTrack || !/\.vercel\.app$|datle/.test(location.hostname)) return;
+    const body = JSON.stringify(Object.assign({ t: type, aid: store.aid, day: day + 1, chart: chart.id, lang, practice,
+      mobile: matchMedia("(pointer: coarse)").matches }, props || {}));
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon("/api/e", new Blob([body], { type: "application/json" }))))
+        fetch("/api/e", { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {});
+    } catch (e) { /* ignore */ }
+  }
+  const startedAt = Date.now();
+
   // Four options: the answer and its three distractors, in an order fixed per day.
   function seeded(n) { let x = (n * 2654435761) >>> 0; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); }
   const options = ["a:" + chart.id, ...chart.distractors.map((_, i) => "d:" + chart.id + ":" + i)];
@@ -344,6 +361,7 @@
   }
 
   async function share() {
+    track("share");
     const text = shareText();
     try {
       if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({ text }); return; }
@@ -373,6 +391,8 @@
     else if (game.guesses.length >= CONFIG.maxTries) { game.done = true; game.won = false; }
     if (game.done) game.finishedAt = Date.now();
     save();
+    track("guess", { n: game.guesses.length, ok: k === "a:" + chart.id });
+    if (game.done) track("end", { won: game.won, tries: game.guesses.length, secs: Math.round((Date.now() - startedAt) / 1000) });
     render();
     if (game.done) setTimeout(() => el.end.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
     else { const nb = el.choices.querySelector("button.choice:not([disabled])"); if (nb) nb.focus(); }
@@ -382,6 +402,7 @@
   el.lang.addEventListener("click", () => {
     lang = lang === "es" ? "en" : "es";
     store.lang = lang; save();
+    track("lang");
     render();
   });
 
@@ -414,8 +435,8 @@
     }).join("");
     el.dlgStats.showModal();
   }
-  el.help.addEventListener("click", openHelp);
-  el.statsBtn.addEventListener("click", openStats);
+  el.help.addEventListener("click", () => { track("help"); openHelp(); });
+  el.statsBtn.addEventListener("click", () => { track("stats"); openStats(); });
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
   document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 
@@ -426,5 +447,6 @@
     resizeTimer = setTimeout(() => drawChart(misses(), game.done), 120);
   });
   render();
+  track("visit", { returning: store.firstDay !== realDay, done: game.done, ref: document.referrer ? new URL(document.referrer).hostname : "" });
   if (!store.seenHelp) { store.seenHelp = true; save(); openHelp(); }
 })();
