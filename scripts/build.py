@@ -40,6 +40,8 @@ open(OUT+"/index.html","w").write(f'''<!doctype html>
 {body}
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 ''')

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Datle · Panel</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --paper: #eef2ef; --sheet: #fbfcfa; --ink: #17262e; --ink-soft: #5b6b70; --grid: #d9e1dc; --grid-strong: #b9c6bf;
+  --s1: #2450c8; --s2: #e76a2a; --track: #e3e9e5;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0f161a; --sheet: #151f24; --ink: #e4ebe7; --ink-soft: #94a5a8; --grid: #22313a; --grid-strong: #33454f;
+    --s1: #6f93f5; --s2: #e2763c; --track: #1d2a31; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 18px 48px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 18px; }
+h1 { font: 800 28px/1 var(--display); margin: 0; letter-spacing: -.02em; }
+h1 span { color: var(--s1); }
+h1 small { font: 600 13px var(--mono); color: var(--ink-soft); margin-left: 8px; letter-spacing: 0; }
+.seg { display: inline-flex; background: var(--sheet); border: 1px solid var(--grid); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: none; color: var(--ink-soft); font: 600 13px var(--body); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.meta { margin-left: auto; font: 12px var(--mono); color: var(--ink-soft); }
+.demo { background: var(--s2); color: #fff; font: 700 12px var(--mono); padding: 4px 10px; border-radius: 6px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.tile, .card { background: var(--sheet); border: 1px solid var(--grid); border-radius: 12px; }
+.tile { padding: 14px 16px; }
+.tile .k { font-size: 13px; color: var(--ink-soft); }
+.tile .v { font: 800 30px/1.15 var(--display); letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.tile .s { font: 12px var(--mono); color: var(--ink-soft); margin-top: 2px; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.card { padding: 16px 18px; grid-column: span 6; min-width: 0; position: relative; }
+.card.wide { grid-column: 1 / -1; }
+.card.third { grid-column: span 4; }
+@media (max-width: 820px) { .card, .card.third { grid-column: 1 / -1; } }
+.card h2 { font: 700 16px var(--display); margin: 0 0 2px; }
+.card p.sub { margin: 0 0 12px; font-size: 13px; color: var(--ink-soft); }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--ink-soft); margin-bottom: 6px; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+svg { display: block; width: 100%; overflow: visible; }
+svg text { fill: var(--ink-soft); font: 11px var(--mono); }
+svg .lbl { fill: var(--ink); font: 600 12px var(--body); }
+.bars { display: grid; gap: 7px; }
+.bar { display: grid; grid-template-columns: minmax(90px, 38%) 1fr 64px; align-items: center; gap: 10px; font-size: 13px; border-radius: 6px; padding: 2px 0; }
+.bar:hover { background: var(--track); }
+.bar .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .track { display: block; height: 12px; background: var(--track); border-radius: 0 4px 4px 0; overflow: hidden; }
+.bar .fill { display: block; height: 100%; background: var(--s1); border-radius: 0 4px 4px 0; }
+.bar .val { font: 600 12px var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { max-height: 420px; overflow: auto; padding-right: 4px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--sheet); font: 12px/1.4 var(--mono); padding: 7px 9px; border-radius: 8px; white-space: nowrap; z-index: 5; }
+details { margin-top: 10px; font-size: 13px; }
+summary { cursor: pointer; color: var(--ink-soft); }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; font: 12px var(--mono); }
+th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+.empty { color: var(--ink-soft); font-size: 13px; padding: 18px 0; }
+.login { max-width: 360px; margin: 12vh auto; background: var(--sheet); border: 1px solid var(--grid); border-radius: 14px; padding: 24px; }
+.login input { width: 100%; font: 15px var(--mono); padding: 10px 12px; border: 1px solid var(--grid-strong); border-radius: 8px; background: var(--paper); color: var(--ink); margin: 12px 0; }
+.login button { width: 100%; font: 700 15px var(--body); padding: 10px; border: 0; border-radius: 8px; background: var(--ink); color: var(--sheet); cursor: pointer; }
+.login .err { color: #c8432b; font-size: 13px; min-height: 1em; margin: 8px 0 0; }
+.login a { font-size: 13px; color: var(--ink-soft); }
+.note { font-size: 12px; color: var(--ink-soft); margin-top: 18px; }
+</style>
+</head>
+<body>
+<form class="login" id="login" hidden>
+  <h1>Dat<span>le</span> <small>panel</small></h1>
+  <input id="key" type="password" autocomplete="current-password" placeholder="Clave del panel" aria-label="Clave del panel">
+  <button type="submit">Entrar</button>
+  <p class="err" id="err"></p>
+  <a href="?demo">Ver con datos de ejemplo</a>
+</form>
+
+<div class="wrap" id="dash" hidden>
+  <header>
+    <h1>Dat<span>le</span> <small>panel</small></h1>
+    <div class="seg" id="range" role="group" aria-label="Periodo">
+      <button type="button" data-d="7">7 días</button><button type="button" data-d="30">30 días</button><button type="button" data-d="90">90 días</button><button type="button" data-d="365">1 año</button>
+    </div>
+    <span class="demo" id="demo-badge" hidden>DATOS DE EJEMPLO</span>
+    <span class="meta" id="meta"></span>
+  </header>
+
+  <section class="tiles" id="tiles"></section>
+
+  <div class="grid">
+    <div class="card wide">
+      <h2>Personas al día</h2>
+      <p class="sub">Cuántos entran y cuántos llegan a jugar. Pasa el ratón para ver cada día.</p>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Visitantes</span><span><i style="background:var(--s2)"></i>Jugadores</span></div>
+      <div id="daily"></div>
+      <details><summary>Ver como tabla</summary><div id="daily-table"></div></details>
+    </div>
+    <div class="card">
+      <h2>Embudo</h2>
+      <p class="sub">De los visitantes únicos del periodo, cuántos llegan a cada paso.</p>
+      <div class="bars" id="funnel"></div>
+    </div>
+    <div class="card">
+      <h2>Qué más usan</h2>
+      <p class="sub">Personas que han tocado cada botón al menos una vez.</p>
+      <div class="bars" id="features"></div>
+    </div>
+    <div class="card wide">
+      <h2>Dificultad de cada gráfica</h2>
+      <p class="sub">% de partidas acertadas. Las de abajo son las más difíciles.</p>
+      <div class="bars scroll" id="charts"></div>
+    </div>
+    <div class="card third"><h2>De dónde llegan</h2><p class="sub">Web de origen.</p><div class="bars" id="refs"></div></div>
+    <div class="card third"><h2>Países</h2><p class="sub">Según Vercel, sin guardar la IP.</p><div class="bars" id="countries"></div></div>
+    <div class="card third"><h2>Cómo juegan</h2><p class="sub">Dispositivo e idioma.</p><div class="bars" id="devices"></div></div>
+  </div>
+  <p class="note">Eventos anónimos: sin cookies, sin IP y sin datos personales. Tus propias visitas no cuentan si abres el juego una vez con <code>?notrack</code>.</p>
+</div>
+
+<script src="../data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const NAMES = {}; (window.DATLE_CHARTS || []).forEach((c) => { NAMES[c.id] = c.ans_es; });
+  const demo = /[?&]demo\b/.test(location.search);
+  const KEY = "datle:panel-key";
+  let days = 30;
+  const fmt = (n) => (n == null || isNaN(n) ? "–" : Math.round(n).toLocaleString("es-ES"));
+  const pct = (a, b) => (b ? (100 * a) / b : null);
+  const fpct = (v) => (v == null ? "–" : (v >= 10 || v === 0 ? Math.round(v) : v.toFixed(1)) + " %");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---- Data ------------------------------------------------------------------
+  async function fetchStats() {
+    if (demo) return demoData(days);
+    const r = await fetch("/api/stats?days=" + days, { headers: { "x-panel-key": localStorage.getItem(KEY) || "" } });
+    if (r.status === 401) { const e = new Error("Clave incorrecta"); e.auth = true; throw e; }
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "Error " + r.status);
+    return r.json();
+  }
+
+  // Plausible fake data in the same shape as /api/stats, for trying the panel.
+  function demoData(d) {
+    let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    const daily = []; const today = new Date();
+    for (let i = d - 1; i >= 0; i--) {
+      const t = new Date(today - i * 864e5); const grow = 1 + (d - i) / d;
+      const visitors = Math.round((40 + rnd() * 30) * grow * (t.getDay() % 6 ? 1 : 0.7));
+      const players = Math.round(visitors * (0.62 + rnd() * 0.12));
+      daily.push({ date: t.toISOString().slice(0, 10), visitors, players, finishers: Math.round(players * 0.93) });
+    }
+    const V = daily.reduce((a, r) => a + r.visitors, 0) * 0.55 | 0, P = V * 0.68 | 0;
+    const charts = Object.keys(NAMES).slice(0, Math.min(30, d)).map((id) => { const g = 20 + (rnd() * 120 | 0); return { chart: +id, games: g, wins: Math.round(g * (0.35 + rnd() * 0.55)), avg_tries: +(1.3 + rnd() * 1.2).toFixed(2) }; });
+    const G = charts.reduce((a, c) => a + c.games, 0), W = charts.reduce((a, c) => a + c.wins, 0);
+    return { days: d, generated: new Date().toISOString(), daily, charts,
+      totals: { visitors: V, visits: V * 1.6 | 0, players: P, games: G, wins: W, avg_tries: 1.84, median_secs: 52, sharers: P * 0.21 | 0, returning: V * 0.34 | 0, mobile: V * 0.71 | 0, english: V * 0.12 | 0, practice_events: 0 },
+      features: [{ type: "help", people: V * 0.18 | 0 }, { type: "stats", people: P * 0.41 | 0 }, { type: "lang", people: V * 0.09 | 0 }, { type: "share", people: P * 0.21 | 0 }],
+      retention: { cohort: V * 0.8 | 0, back_d1: V * 0.8 * 0.27 | 0, back_any: V * 0.8 * 0.39 | 0 },
+      refs: [{ name: "(directo)", n: V * 0.46 | 0 }, { name: "linkedin.com", n: V * 0.22 | 0 }, { name: "t.co", n: V * 0.13 | 0 }, { name: "whatsapp.com", n: V * 0.09 | 0 }, { name: "google.com", n: V * 0.06 | 0 }],
+      countries: [{ name: "ES", n: V * 0.74 | 0 }, { name: "MX", n: V * 0.07 | 0 }, { name: "AR", n: V * 0.05 | 0 }, { name: "US", n: V * 0.04 | 0 }, { name: "CO", n: V * 0.03 | 0 }] };
+  }
+
+  // ---- Render ----------------------------------------------------------------
+  function render(d) {
+    const t = d.totals || {}, ret = d.retention || {};
+    $("meta").textContent = "Actualizado " + new Date(d.generated).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" });
+    const tiles = [
+      ["Visitantes únicos", fmt(t.visitors), fmt(t.visits) + " visitas"],
+      ["Juegan", fpct(pct(t.players, t.visitors)), fmt(t.players) + " personas"],
+      ["Partidas terminadas", fmt(t.games), fmt(t.games / Math.max(1, (d.daily || []).length)) + " al día"],
+      ["Aciertan", fpct(pct(t.wins, t.games)), "intentos medios " + (t.avg_tries ?? "–")],
+      ["Tiempo por partida", t.median_secs == null ? "–" : t.median_secs >= 60 ? Math.floor(t.median_secs / 60) + " min " + (t.median_secs % 60) + " s" : t.median_secs + " s", "mediana"],
+      ["Comparten", fpct(pct(t.sharers, t.players)), fmt(t.sharers) + " de los que juegan"],
+      ["Vuelven al día siguiente", fpct(pct(ret.back_d1, ret.cohort)), fpct(pct(ret.back_any, ret.cohort)) + " vuelven algún día"],
+    ];
+    $("tiles").innerHTML = tiles.map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+
+    drawDaily(d.daily || []);
+    bars("funnel", [["Visitan", t.visitors], ["Juegan", t.players], ["Comparten", t.sharers]].map(([n, v]) => ({ name: n, v, label: fmt(v), w: pct(v, t.visitors) })), "Sin visitas todavía");
+    const FEAT = { help: "Ayuda", stats: "Estadísticas", lang: "Cambiar idioma", share: "Compartir" };
+    bars("features", (d.features || []).map((f) => ({ name: FEAT[f.type] || f.type, v: f.people, label: fpct(pct(f.people, t.visitors)), tip: fmt(f.people) + " personas" })).sort((a, b) => b.v - a.v), "Nadie ha tocado nada aún");
+    bars("charts", (d.charts || []).map((c) => { const p = pct(c.wins, c.games); return { name: "#" + c.chart + " " + (NAMES[c.chart] || ""), v: p, w: p, label: fpct(p), tip: `${fmt(c.games)} partidas · ${c.avg_tries} intentos de media` }; }).sort((a, b) => b.v - a.v), "Aún no hay partidas terminadas");
+    const share = (rows) => { const tot = rows.reduce((a, r) => a + r.n, 0); return rows.map((r) => ({ name: r.name, v: r.n, label: fpct(pct(r.n, tot)), tip: fmt(r.n) + " personas" })); };
+    bars("refs", share(d.refs || []), "Sin datos");
+    bars("countries", share((d.countries || []).map((c) => ({ ...c, name: flagName(c.name) }))), "Sin datos");
+    bars("devices", [["Móvil", t.mobile], ["Ordenador", (t.visitors || 0) - (t.mobile || 0)], ["En inglés", t.english]].map(([n, v]) => ({ name: n, v, w: pct(v, t.visitors), label: fpct(pct(v, t.visitors)), tip: fmt(v) + " personas" })), "Sin datos");
+  }
+
+  function flagName(cc) {
+    if (cc === "??") return "Desconocido";
+    try { return new Intl.DisplayNames(["es"], { type: "region" }).of(cc) || cc; } catch (e) { return cc; }
+  }
+
+  // Horizontal bars; width relative to the largest unless w (0-100) is given.
+  function bars(id, rows, emptyMsg) {
+    const box = $(id);
+    rows = rows.filter((r) => r.v != null && r.v > 0);
+    if (!rows.length) { box.innerHTML = `<div class="empty">${emptyMsg}</div>`; return; }
+    const max = Math.max(...rows.map((r) => r.v));
+    box.innerHTML = rows.map((r) => `<div class="bar" title="${esc(r.tip || "")}"><span class="name">${esc(r.name)}</span><span class="track"><span class="fill" style="width:${Math.max(1, r.w != null ? r.w : (100 * r.v) / max)}%"></span></span><span class="val">${r.label}</span></div>`).join("");
+  }
+
+  // Two-line daily chart with crosshair tooltip.
+  function drawDaily(rows) {
+    const box = $("daily");
+    $("daily-table").innerHTML = `<table><tr><th>Día</th><th>Visitantes</th><th>Jugadores</th><th>Terminan</th></tr>${rows.map((r) => `<tr><td>${r.date}</td><td>${r.visitors}</td><td>${r.players}</td><td>${r.finishers}</td></tr>`).join("")}</table>`;
+    if (!rows.length) { box.innerHTML = `<div class="empty">Todavía no hay visitas en este periodo.</div>`; return; }
+    const W = box.clientWidth || 800, H = 240, L = 36, R = 78, T = 10, B = 24;
+    const max = Math.max(4, ...rows.map((r) => r.visitors));
+    const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].find((s) => max / s <= 5) || 10000;
+    const top = Math.ceil(max / step) * step;
+    const x = (i) => L + (rows.length === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (rows.length - 1));
+    const y = (v) => T + (H - T - B) * (1 - v / top);
+    let g = "";
+    for (let v = 0; v <= top; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" ${v === 0 ? 'stroke="var(--grid-strong)"' : ""}/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    const every = Math.ceil(rows.length / Math.max(2, Math.floor((W - L - R) / 70)));
+    rows.forEach((r, i) => { if (i % every === 0 || i === rows.length - 1) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${r.date.slice(8)}/${r.date.slice(5, 7)}</text>`; });
+    const line = (k, c) => `<path d="${rows.map((r, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(r[k]).toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
+      (rows.length < 3 ? rows.map((r, i) => `<circle cx="${x(i)}" cy="${y(r[k])}" r="4" fill="${c}" stroke="var(--sheet)" stroke-width="2"/>`).join("") : "");
+    const last = rows[rows.length - 1], li = rows.length - 1;
+    let ly1 = y(last.visitors), ly2 = y(last.players); if (ly2 - ly1 < 14) { const m = (ly1 + ly2) / 2; ly1 = m - 7; ly2 = m + 7; }
+    g += line("visitors", "var(--s1)") + line("players", "var(--s2)");
+    g += `<text class="lbl" x="${x(li) + 8}" y="${ly1 + 4}">Visitantes</text><text class="lbl" x="${x(li) + 8}" y="${ly2 + 4}">Jugadores</text>`;
+    g += `<g id="xh" hidden><line id="xh-l" y1="${T}" y2="${H - B}" stroke="var(--grid-strong)"/><circle id="xh-a" r="4.5" fill="var(--s1)" stroke="var(--sheet)" stroke-width="2"/><circle id="xh-b" r="4.5" fill="var(--s2)" stroke="var(--sheet)" stroke-width="2"/></g>`;
+    g += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Visitantes y jugadores por día">${g}</svg><div class="tip" id="tip" hidden></div>`;
+    const tip = $("tip"), xh = document.getElementById("xh");
+    $("hit").addEventListener("pointermove", (e) => {
+      const rect = box.querySelector("svg").getBoundingClientRect();
+      const px = ((e.clientX - rect.left) * W) / rect.width;
+      const i = Math.max(0, Math.min(rows.length - 1, Math.round(((px - L) / Math.max(1, W - L - R)) * (rows.length - 1))));
+      const r = rows[i];
+      xh.removeAttribute("hidden");
+      $("xh-l").setAttribute("x1", x(i)); $("xh-l").setAttribute("x2", x(i));
+      $("xh-a").setAttribute("cx", x(i)); $("xh-a").setAttribute("cy", y(r.visitors));
+      $("xh-b").setAttribute("cx", x(i)); $("xh-b").setAttribute("cy", y(r.players));
+      tip.hidden = false;
+      tip.innerHTML = `${new Date(r.date + "T12:00").toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" })}<br>Visitantes ${r.visitors}<br>Jugadores ${r.players}<br>Terminan ${r.finishers}`;
+      const sx = (x(i) * rect.width) / W;
+      tip.style.left = Math.min(sx + 30, rect.width - tip.offsetWidth + 10) + "px";
+      tip.style.top = 70 + "px";
+    });
+    $("hit").addEventListener("pointerleave", () => { tip.hidden = true; xh.setAttribute("hidden", ""); });
+  }
+
+  // ---- Flow ------------------------------------------------------------------
+  let lastData;
+  async function load() {
+    document.querySelectorAll("#range button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.d === days)));
+    try {
+      lastData = await fetchStats();
+      $("login").hidden = true; $("dash").hidden = false;
+      render(lastData);
+    } catch (e) {
+      $("dash").hidden = true; $("login").hidden = false;
+      $("err").textContent = e.auth ? (localStorage.getItem(KEY) ? "Clave incorrecta." : "") : e.message;
+      if (e.auth) localStorage.removeItem(KEY);
+    }
+  }
+  $("login").addEventListener("submit", (e) => { e.preventDefault(); localStorage.setItem(KEY, $("key").value.trim()); load(); });
+  $("range").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { days = +b.dataset.d; load(); } });
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => lastData && drawDaily(lastData.daily || []), 150); });
+  $("demo-badge").hidden = !demo;
+  load();
+})();
+</script>
+</body>
+</html>
